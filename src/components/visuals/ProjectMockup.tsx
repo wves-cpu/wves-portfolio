@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { 
-  Wrench, Cpu, CheckCircle2, ShieldCheck, Flame, Volume2, 
-  Sparkles, Wifi, Radio, MapPin, Key, Trophy, Users, Clock, 
-  Calendar, Globe2, Compass, Orbit, Zap
+import {
+  Wrench, Cpu, CheckCircle2, ShieldCheck, Flame, Volume2,
+  Sparkles, Wifi, Radio, MapPin, Key, Trophy, Users, Clock,
+  Calendar, Globe2, Compass, Orbit
 } from 'lucide-react';
 
 interface ProjectMockupProps {
@@ -16,352 +16,329 @@ export default function ProjectMockup({ slug, accentColor }: ProjectMockupProps)
   switch (slug) {
     case 'statuscraft':
       return (
-        <div className="w-full h-full p-4 md:p-6 flex flex-col justify-between font-mono text-xs select-none">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-white font-semibold tracking-wider uppercase text-[11px]">
+        <div className="w-full p-4 md:p-5 flex flex-col gap-4 font-mono text-xs select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
+              <span className="text-[var(--color-text-primary)] tracking-[0.14em] uppercase text-[10.5px]">
                 StatusCraft // Service Hub
               </span>
             </div>
-            <span className="px-2 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-400 border border-blue-500/30">
+            <span className="text-[9.5px] uppercase tracking-[0.16em]" style={{ color: accentColor }}>
               Live Diagnostics
             </span>
           </div>
 
-          {/* Center Visual Mockup */}
-          <div className="my-auto py-2 grid grid-cols-1 md:grid-cols-2 gap-3">
-            {/* Device Card */}
-            <div className="bg-[#12141a]/80 border border-white/10 rounded-lg p-3.5 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-white/50 text-[10px]">TICKET #SC-8942</span>
-                <span className="text-emerald-400 flex items-center gap-1 text-[10px]">
-                  <CheckCircle2 size={11} /> Verified Lab
-                </span>
-              </div>
-              <div className="text-white font-sans font-bold text-sm mb-1 flex items-center gap-2">
-                <Cpu size={14} className="text-blue-400" />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="bg-[#101215] border border-white/[0.09] p-4 space-y-3">
+          <div className="flex items-center justify-between text-[9.5px] text-[var(--color-text-muted)]">
+            <span>TICKET #SC-8942</span>
+            <span className="text-[var(--color-text-primary)] inline-flex items-center gap-1">
+              <CheckCircle2 size={10} /> Verified Lab
+            </span>
+          </div>
+              <div className="text-[var(--color-text-primary)] font-sans font-medium text-sm flex items-center gap-2">
+                <Cpu size={14} style={{ color: accentColor }} />
                 MacBook Pro & iPhone 15 Pro
               </div>
-              <p className="text-white/60 text-[11px] mb-3 font-sans">
+              <p className="text-[var(--color-text-secondary)] text-[11px] font-sans leading-relaxed">
                 Hardware inspection, OLED display calibration & battery cycle reset.
               </p>
-              <div className="space-y-1.5 pt-2 border-t border-white/5">
-                <div className="flex justify-between text-[10px]">
-                  <span className="text-white/40">Status:</span>
-                  <span className="text-blue-400 font-semibold">Testing Sensors (89%)</span>
+              <div className="space-y-1.5 pt-2 border-t border-white/[0.06]">
+                <div className="flex justify-between text-[9.5px]">
+                  <span className="text-[var(--color-text-muted)]">Status</span>
+                  <span style={{ color: accentColor }}>Testing Sensors (89%)</span>
                 </div>
-                <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full w-[89%]" />
+                <div className="w-full h-px bg-white/10 overflow-hidden">
+                  <div className="h-full w-[89%]" style={{ backgroundColor: accentColor }} />
                 </div>
               </div>
             </div>
 
-            {/* Provider & Action */}
-            <div className="bg-[#12141a]/80 border border-white/10 rounded-lg p-3.5 flex flex-col justify-between backdrop-blur-md">
-              <div>
-                <span className="text-white/50 text-[10px] block mb-1">SERVICE PROVIDER</span>
-                <div className="text-white font-semibold text-xs mb-1 flex items-center gap-1.5">
-                  <Wrench size={12} className="text-blue-400" />
+            <div className="bg-[#0e1014] border border-white/[0.09] p-4 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="text-[var(--color-text-muted)] text-[9.5px] tracking-[0.16em] uppercase block">
+                  Service Provider
+                </span>
+                <div className="text-[var(--color-text-primary)] font-sans font-medium text-sm flex items-center gap-2">
+                  <Wrench size={13} style={{ color: accentColor }} />
                   iFix Pro Lab Express
                 </div>
-                <div className="flex items-center gap-2 text-[10px] text-white/50 mb-3">
-                  <span className="text-emerald-400 font-semibold">4.9 ★★★★★</span>
+                <div className="flex items-center gap-2 text-[10px] text-[var(--color-text-secondary)]">
+                  <span className="text-[var(--color-text-primary)]">4.9 ★★★★★</span>
                   <span>•</span>
                   <span>15 min avg response</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                <div className="text-[10px]">
-                  <span className="text-white/40 block">Guaranteed:</span>
-                  <span className="text-white/80 font-semibold">90 Days Warranty</span>
+              <div className="flex items-center justify-between pt-3 border-t border-white/[0.06] text-[10px]">
+                <div>
+                  <span className="text-[var(--color-text-muted)] block text-[9px] uppercase">Warranty</span>
+                  <span className="text-[var(--color-text-primary)]">90 Days</span>
                 </div>
-                <span className="px-2.5 py-1 rounded bg-blue-600/30 text-blue-300 border border-blue-500/40 text-[10px] font-semibold flex items-center gap-1">
-                  <ShieldCheck size={11} /> Ready
+                <span
+                  className="px-2.5 py-1 border text-[9.5px] uppercase tracking-[0.14em] inline-flex items-center gap-1"
+                  style={{ borderColor: `${accentColor}55`, color: accentColor }}
+                >
+                  <ShieldCheck size={10} /> Ready
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Telemetry */}
-          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40">
+          <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[9.5px] text-[var(--color-text-muted)]">
             <span>PING: 14ms // TLS 1.3 SECURE</span>
-            <span className="text-blue-400 font-semibold">PORTAL READY &gt;&gt;</span>
+            <span style={{ color: accentColor }}>PORTAL READY</span>
           </div>
         </div>
       );
 
     case 'tiltop':
       return (
-        <div className="w-full h-full p-4 md:p-6 flex flex-col justify-between font-mono text-xs select-none">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <span className="text-orange-400 font-bold tracking-wider uppercase text-[11px] flex items-center gap-1.5">
-                <Sparkles size={13} /> TilTop // Speech Lab
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded text-[10px] bg-orange-500/20 text-orange-400 border border-orange-500/30 flex items-center gap-1">
-                <Flame size={11} className="text-orange-400 fill-orange-400" /> 18-DAY STREAK
-              </span>
-            </div>
+        <div className="w-full p-4 md:p-5 flex flex-col gap-4 font-mono text-xs select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <span className="text-[var(--color-text-primary)] tracking-[0.14em] uppercase text-[10.5px] inline-flex items-center gap-2">
+              <Sparkles size={12} style={{ color: accentColor }} /> TilTop // Speech Lab
+            </span>
+            <span className="text-[9.5px] uppercase tracking-[0.16em] inline-flex items-center gap-1.5" style={{ color: accentColor }}>
+              <Flame size={10} /> 18-Day Streak
+            </span>
           </div>
 
-          {/* Main Phrase Card */}
-          <div className="my-auto py-2">
-            <div className="bg-[#171412]/80 border border-orange-500/20 rounded-lg p-4 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-orange-400/70 text-[10px] font-semibold">PRACTICAL CONVERSATION // B2</span>
-                <span className="text-white/40 text-[10px]">ENGLISH ➔ UZ / RU</span>
-              </div>
+          <div className="bg-[#0e0c0a] border border-white/[0.09] p-5 space-y-4">
+            <div className="flex items-center justify-between text-[9.5px] tracking-[0.14em]">
+              <span style={{ color: accentColor }}>PRACTICAL CONVERSATION // B2</span>
+              <span className="text-[var(--color-text-muted)]">EN → UZ / RU</span>
+            </div>
 
-              {/* Phrase */}
-              <div className="font-sans font-bold text-white text-base md:text-lg mb-1 leading-snug">
+            <div className="space-y-1.5">
+              <div className="font-sans font-medium text-[var(--color-text-primary)] text-base md:text-lg leading-snug">
                 &ldquo;Could you recommend a convenient spot to work from?&rdquo;
               </div>
-              <p className="font-sans text-orange-200/60 text-xs mb-3">
+              <p className="font-sans text-[var(--color-text-secondary)] text-xs">
                 &ldquo;Ishlash uchun qulayroq joy tavsiya qila olasizmi?&rdquo;
               </p>
+            </div>
 
-              {/* Audio visualizer */}
-              <div className="bg-black/40 border border-white/10 rounded-md p-2.5 flex items-center gap-3">
-                <div className="w-7 h-7 rounded-full bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 flex-shrink-0">
-                  <Volume2 size={13} />
-                </div>
-                <div className="flex-1 flex items-center justify-between gap-1 h-6 px-1">
-                  {[35, 65, 45, 80, 50, 75, 30, 85, 60, 40, 70, 45, 60, 80, 35, 55, 30].map((h, i) => (
-                    <div 
-                      key={i} 
-                      className="w-1 md:w-1.5 rounded-full bg-gradient-to-t from-orange-500 to-amber-300 transition-all"
-                      style={{ height: `${h}%`, opacity: 0.5 + (h / 200) }}
-                    />
-                  ))}
-                </div>
-                <span className="text-[10px] text-white/50 font-mono">0:04 / 0:11</span>
+            <div className="border border-white/[0.08] bg-black/40 p-3 flex items-center gap-3">
+              <div
+                className="w-7 h-7 border flex items-center justify-center shrink-0"
+                style={{ borderColor: `${accentColor}66`, color: accentColor }}
+              >
+                <Volume2 size={13} />
               </div>
+              <div className="flex-1 flex items-center justify-between gap-1 h-5">
+                {[30, 62, 42, 78, 48, 72, 28, 86, 58, 38, 68, 44, 62, 82, 34, 52, 28].map((h, i) => (
+                  <div
+                    key={i}
+                    className="w-0.5 md:w-1"
+                    style={{
+                      height: `${h}%`,
+                      backgroundColor: accentColor,
+                      opacity: 0.4 + h / 160,
+                    }}
+                  />
+                ))}
+              </div>
+              <span className="text-[9.5px] text-[var(--color-text-muted)] tabular-nums">0:04 / 0:11</span>
             </div>
           </div>
 
-          {/* Bottom Tags */}
-          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40">
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-white/5 text-white/70">#Conversational</span>
-              <span className="px-2 py-0.5 rounded bg-white/5 text-white/70">#Phonetics 98%</span>
-            </div>
-            <span className="text-orange-400 font-semibold">INTERACTIVE DECK &gt;&gt;</span>
+          <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[9.5px] text-[var(--color-text-muted)]">
+            <span>#CONVERSATIONAL • #PHONETICS 98%</span>
+            <span style={{ color: accentColor }}>INTERACTIVE DECK</span>
           </div>
         </div>
       );
 
     case 'wifi-share':
       return (
-        <div className="w-full h-full p-4 md:p-6 flex flex-col justify-between font-mono text-xs select-none">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <Radio size={13} className="text-sky-400 animate-pulse" />
-              <span className="text-sky-400 font-bold tracking-wider uppercase text-[11px]">
-                WiFi Share // Mesh Radar
-              </span>
-            </div>
-            <span className="px-2 py-0.5 rounded text-[10px] bg-sky-500/20 text-sky-400 border border-sky-500/30">
+        <div className="w-full p-4 md:p-5 flex flex-col gap-4 font-mono text-xs select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <span className="text-[var(--color-text-primary)] tracking-[0.14em] uppercase text-[10.5px] inline-flex items-center gap-2">
+              <Radio size={12} style={{ color: accentColor }} /> WiFi Share // Mesh Radar
+            </span>
+            <span className="text-[9.5px] uppercase tracking-[0.16em]" style={{ color: accentColor }}>
               5 Hotspots Nearby
             </span>
           </div>
 
-          {/* Center Radar & Hotspots */}
-          <div className="my-auto py-2 grid grid-cols-1 md:grid-cols-2 gap-3">
-            {/* Active Hotspot 1 */}
-            <div className="bg-[#0e1622]/80 border border-sky-500/20 rounded-lg p-3.5 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-sky-400 font-semibold text-xs flex items-center gap-1.5">
-                  <Wifi size={13} /> Hub Coworking 5G
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-[#0b0f14] border border-white/[0.09] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[var(--color-text-primary)] font-sans font-medium text-sm inline-flex items-center gap-2">
+                  <Wifi size={13} style={{ color: accentColor }} /> Hub Coworking 5G
                 </span>
-                <span className="text-emerald-400 text-[10px] font-bold">98% STRONG</span>
+                <span className="text-[var(--color-text-primary)] text-[9.5px]">98%</span>
               </div>
-              <div className="text-[10px] text-white/50 space-y-1 mb-2.5">
+              <div className="space-y-1 text-[10px] text-[var(--color-text-secondary)]">
                 <div className="flex justify-between">
-                  <span>Bandwidth:</span>
-                  <span className="text-white/80 font-bold">240 Mbps Fast</span>
+                  <span className="text-[var(--color-text-muted)]">Bandwidth</span>
+                  <span className="text-[var(--color-text-primary)]">240 Mbps</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Distance:</span>
-                  <span className="text-white/80">35 meters // 1st floor</span>
+                  <span className="text-[var(--color-text-muted)]">Distance</span>
+                  <span>35 m // 1st floor</span>
                 </div>
               </div>
-              <div className="p-1.5 rounded bg-sky-950/50 border border-sky-500/30 flex items-center justify-between text-[10px]">
-                <span className="text-sky-300 flex items-center gap-1">
+              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[9.5px]">
+                <span className="inline-flex items-center gap-1" style={{ color: accentColor }}>
                   <Key size={10} /> Permission Granted
                 </span>
-                <span className="text-emerald-400 font-bold">ACTIVE</span>
+                <span className="text-[var(--color-text-primary)]">ACTIVE</span>
               </div>
             </div>
 
-            {/* Hotspot 2 */}
-            <div className="bg-[#0e1622]/80 border border-white/10 rounded-lg p-3.5 backdrop-blur-md flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-white/90 font-semibold text-xs flex items-center gap-1.5">
-                    <MapPin size={12} className="text-sky-400" /> Artisan Cafe Mesh
+            <div className="bg-[#0b0f14] border border-white/[0.09] p-4 flex flex-col justify-between gap-3">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--color-text-primary)] font-sans font-medium text-sm inline-flex items-center gap-1.5">
+                    <MapPin size={12} style={{ color: accentColor }} /> Artisan Cafe Mesh
                   </span>
-                  <span className="text-white/40 text-[10px]">80m away</span>
+                  <span className="text-[var(--color-text-muted)] text-[9.5px]">80m</span>
                 </div>
-                <p className="text-white/50 text-[10px] font-sans mb-2">
+                <p className="text-[var(--color-text-secondary)] text-[11px] font-sans leading-relaxed">
                   Community verified hotspot. Owners allow fast guest connections.
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px]">
-                <span className="text-white/40">Security: WPA3</span>
-                <span className="text-sky-400 font-semibold">Request Access &gt;&gt;</span>
+              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[9.5px]">
+                <span className="text-[var(--color-text-muted)]">WPA3</span>
+                <span style={{ color: accentColor }}>REQUEST ACCESS</span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Telemetry */}
-          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40">
+          <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[9.5px] text-[var(--color-text-muted)]">
             <span>GEO: 41.2995° N, 69.2401° E</span>
-            <span className="text-sky-400 font-semibold">MAP EXPLORER READY</span>
+            <span style={{ color: accentColor }}>MAP READY</span>
           </div>
         </div>
       );
 
     case 'goalspot':
       return (
-        <div className="w-full h-full p-4 md:p-6 flex flex-col justify-between font-mono text-xs select-none">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <Trophy size={13} className="text-emerald-400" />
-              <span className="text-emerald-400 font-bold tracking-wider uppercase text-[11px]">
-                GoalSpot // Turf Arena
-              </span>
-            </div>
-            <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+        <div className="w-full p-4 md:p-5 flex flex-col gap-4 font-mono text-xs select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <span className="text-[var(--color-text-primary)] tracking-[0.14em] uppercase text-[10.5px] inline-flex items-center gap-2">
+              <Trophy size={12} style={{ color: accentColor }} /> GoalSpot // Turf Arena
+            </span>
+            <span className="text-[9.5px] uppercase tracking-[0.16em] inline-flex items-center gap-1.5" style={{ color: accentColor }}>
               <Calendar size={10} /> Live Booking
             </span>
           </div>
 
-          {/* Center Pitch & Booking */}
-          <div className="my-auto py-2 grid grid-cols-1 md:grid-cols-2 gap-3">
-            {/* Arena Pitch Card */}
-            <div className="bg-[#0f1b13]/80 border border-emerald-500/25 rounded-lg p-3.5 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-white font-bold text-xs">Arena Pro Stadium #3</span>
-                <span className="text-emerald-400 font-bold text-[10px]">7v7 TURF</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-[#0b110d] border border-white/[0.09] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[var(--color-text-primary)] font-sans font-medium text-sm">
+                  Arena Pro Stadium #3
+                </span>
+                <span className="text-[9.5px]" style={{ color: accentColor }}>7v7</span>
               </div>
-              <p className="text-white/50 text-[10px] font-sans mb-3">
-                FIFA standard artificial pitch, professional night floodlights, locker rooms.
+              <p className="text-[var(--color-text-secondary)] text-[11px] font-sans leading-relaxed">
+                FIFA standard artificial pitch, night floodlights, locker rooms.
               </p>
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-white/40 flex items-center gap-1"><Clock size={10} /> Prime Slots:</span>
-                  <span className="text-emerald-400 font-semibold">19:30 Available</span>
+              <div className="space-y-1.5 pt-1">
+                <div className="flex justify-between text-[9.5px]">
+                  <span className="text-[var(--color-text-muted)] inline-flex items-center gap-1">
+                    <Clock size={10} /> Prime Slots
+                  </span>
+                  <span style={{ color: accentColor }}>19:30 Open</span>
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 pt-1">
-                  <div className="p-1 rounded bg-white/5 text-white/30 text-center text-[9px] line-through">18:00</div>
-                  <div className="p-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-center text-[9px] font-bold">19:30</div>
-                  <div className="p-1 rounded bg-white/5 hover:bg-emerald-500/10 text-white/70 text-center text-[9px]">21:00</div>
+                <div className="grid grid-cols-3 gap-1.5 text-[9.5px] text-center">
+                  <div className="py-1 border border-white/[0.06] text-[var(--color-text-muted)] line-through">18:00</div>
+                  <div className="py-1 border text-[var(--color-text-primary)]" style={{ borderColor: accentColor, backgroundColor: `${accentColor}1a` }}>19:30</div>
+                  <div className="py-1 border border-white/[0.09] text-[var(--color-text-secondary)]">21:00</div>
                 </div>
               </div>
             </div>
 
-            {/* Matchmaker info */}
-            <div className="bg-[#0f1b13]/80 border border-white/10 rounded-lg p-3.5 flex flex-col justify-between backdrop-blur-md">
-              <div>
-                <span className="text-white/40 text-[10px] block mb-1">TEAM MATCHMAKING</span>
-                <div className="text-white font-semibold text-xs mb-1 flex items-center gap-1.5">
-                  <Users size={12} className="text-emerald-400" />
-                  Friendly Match // 7v7
+            <div className="bg-[#0b110d] border border-white/[0.09] p-4 flex flex-col justify-between gap-3">
+              <div className="space-y-1.5">
+                <span className="text-[var(--color-text-muted)] text-[9.5px] uppercase tracking-[0.16em] block">
+                  Matchmaking
+                </span>
+                <div className="text-[var(--color-text-primary)] font-sans font-medium text-sm inline-flex items-center gap-1.5">
+                  <Users size={13} style={{ color: accentColor }} /> Friendly Match // 7v7
                 </div>
-                <p className="text-white/50 text-[10px] font-sans">
-                  2 open player slots for tonight match. Tap to join or reserve arena.
+                <p className="text-[var(--color-text-secondary)] text-[11px] font-sans leading-relaxed">
+                  2 open player slots for tonight&apos;s match. Instant pitch reservation.
                 </p>
               </div>
-              <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px]">
-                <span className="text-emerald-400 font-semibold">Instant Reserve</span>
-                <span className="text-white/40">Clear Sky • 20°C</span>
+              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[9.5px]">
+                <span style={{ color: accentColor }}>INSTANT RESERVE</span>
+                <span className="text-[var(--color-text-muted)]">CLEAR • 20°C</span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Telemetry */}
-          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40">
-            <span>PITCH CONFIRMED // VERIFIED ARENA</span>
-            <span className="text-emerald-400 font-semibold">BOOK MATCH &gt;&gt;</span>
+          <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[9.5px] text-[var(--color-text-muted)]">
+            <span>VERIFIED ARENA</span>
+            <span style={{ color: accentColor }}>BOOK MATCH</span>
           </div>
         </div>
       );
 
     case 'cosmoverse':
       return (
-        <div className="w-full h-full p-4 md:p-6 flex flex-col justify-between font-mono text-xs select-none">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <Orbit size={13} className="text-purple-400 animate-spin" style={{ animationDuration: '8s' }} />
-              <span className="text-purple-400 font-bold tracking-wider uppercase text-[11px]">
-                CosmoVerse // Deep Observatory
-              </span>
-            </div>
-            <span className="px-2 py-0.5 rounded text-[10px] bg-purple-500/20 text-purple-400 border border-purple-500/30">
-              Spectroscopy Active
+        <div className="w-full p-4 md:p-5 flex flex-col gap-4 font-mono text-xs select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <span className="text-[var(--color-text-primary)] tracking-[0.14em] uppercase text-[10.5px] inline-flex items-center gap-2">
+              <Orbit size={12} style={{ color: accentColor }} /> CosmoVerse // Observatory
+            </span>
+            <span className="text-[9.5px] uppercase tracking-[0.16em]" style={{ color: accentColor }}>
+              Spectroscopy
             </span>
           </div>
 
-          {/* Center Space Visual */}
-          <div className="my-auto py-2 grid grid-cols-1 md:grid-cols-2 gap-3">
-            {/* Exoplanet Profile */}
-            <div className="bg-[#140f22]/80 border border-purple-500/25 rounded-lg p-3.5 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-white font-bold text-xs flex items-center gap-1.5">
-                  <Globe2 size={13} className="text-purple-400" /> Kepler-452b
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-[#0d0b14] border border-white/[0.09] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[var(--color-text-primary)] font-sans font-medium text-sm inline-flex items-center gap-1.5">
+                  <Globe2 size={13} style={{ color: accentColor }} /> Kepler-452b
                 </span>
-                <span className="text-purple-300 font-semibold text-[10px]">EXOPLANET</span>
+                <span className="text-[9.5px]" style={{ color: accentColor }}>EXOPLANET</span>
               </div>
-              <p className="text-white/50 text-[10px] font-sans mb-3">
+              <p className="text-[var(--color-text-secondary)] text-[11px] font-sans leading-relaxed">
                 Habitable zone super-Earth orbiting a G2V class solar analog.
               </p>
-              <div className="space-y-1 text-[10px] text-white/60">
+              <div className="space-y-1 text-[10px] pt-2 border-t border-white/[0.06]">
                 <div className="flex justify-between">
-                  <span>Distance:</span>
-                  <span className="text-white/90 font-bold">1,402 Light Years</span>
+                  <span className="text-[var(--color-text-muted)]">Distance</span>
+                  <span className="text-[var(--color-text-primary)]">1,402 ly</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Orbital Period:</span>
-                  <span className="text-white/90">384.8 Days</span>
+                  <span className="text-[var(--color-text-muted)]">Orbital Period</span>
+                  <span className="text-[var(--color-text-primary)]">384.8 days</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Atmosphere:</span>
-                  <span className="text-purple-300 font-semibold">Nitrogen / H₂O Traces</span>
+                  <span className="text-[var(--color-text-muted)]">Atmosphere</span>
+                  <span style={{ color: accentColor }}>N₂ / H₂O Traces</span>
                 </div>
               </div>
             </div>
 
-            {/* Constellation Telemetry */}
-            <div className="bg-[#140f22]/80 border border-white/10 rounded-lg p-3.5 flex flex-col justify-between backdrop-blur-md">
-              <div>
-                <span className="text-white/40 text-[10px] block mb-1">CELESTIAL TELEMETRY</span>
-                <div className="text-white font-semibold text-xs mb-1 flex items-center gap-1.5">
-                  <Compass size={12} className="text-purple-400" />
-                  Cygnus Constellation
+            <div className="bg-[#0d0b14] border border-white/[0.09] p-4 flex flex-col justify-between gap-3">
+              <div className="space-y-1.5">
+                <span className="text-[var(--color-text-muted)] text-[9.5px] uppercase tracking-[0.16em] block">
+                  Celestial Telemetry
+                </span>
+                <div className="text-[var(--color-text-primary)] font-sans font-medium text-sm inline-flex items-center gap-1.5">
+                  <Compass size={13} style={{ color: accentColor }} /> Cygnus Constellation
                 </div>
-                <p className="text-white/50 text-[10px] font-sans">
-                  Interactive real-time 3D planetary rendering with orbital trajectory calculations.
+                <p className="text-[var(--color-text-secondary)] text-[11px] font-sans leading-relaxed">
+                  Interactive planetary visualization with orbital trajectory calculations.
                 </p>
               </div>
-              <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px]">
-                <span className="text-purple-300 font-semibold">3D Orbit Visualizer</span>
-                <span className="text-white/40">60 FPS WebGL</span>
+              <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[9.5px]">
+                <span style={{ color: accentColor }}>3D ORBIT VIEW</span>
+                <span className="text-[var(--color-text-muted)]">60 FPS</span>
               </div>
             </div>
           </div>
 
-          {/* Bottom Telemetry */}
-          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-white/40">
+          <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[9.5px] text-[var(--color-text-muted)]">
             <span>RA 19h 44m // DEC +44° 16′</span>
-            <span className="text-purple-400 font-semibold">EXPLORE UNIVERSE &gt;&gt;</span>
+            <span style={{ color: accentColor }}>EXPLORE</span>
           </div>
         </div>
       );

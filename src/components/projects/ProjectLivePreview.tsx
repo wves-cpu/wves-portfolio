@@ -33,7 +33,6 @@ export default function ProjectLivePreview({
   const [isLoading, setIsLoading] = useState(true);
   const [embedFailed, setEmbedFailed] = useState(false);
 
-  // Open animation
   useEffect(() => {
     if (!isOpen || !overlayRef.current || !browserRef.current) return;
 
@@ -42,14 +41,15 @@ export default function ProjectLivePreview({
     setEmbedFailed(false);
 
     const tl = gsap.timeline();
-    tl.fromTo(overlayRef.current,
+    tl.fromTo(
+      overlayRef.current,
       { opacity: 0 },
-      { opacity: 1, duration: 0.4, ease: 'power2.out' }
-    )
-    .fromTo(browserRef.current,
-      { y: 60, opacity: 0, scale: 0.95 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' },
-      '-=0.2'
+      { opacity: 1, duration: 0.35, ease: 'power2.out' }
+    ).fromTo(
+      browserRef.current,
+      { y: 40, opacity: 0, scale: 0.97 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' },
+      '-=0.18'
     );
 
     return () => {
@@ -57,7 +57,6 @@ export default function ProjectLivePreview({
     };
   }, [isOpen]);
 
-  // Close handler with animation
   const handleClose = useCallback(() => {
     if (!overlayRef.current || !browserRef.current) {
       onClose();
@@ -72,14 +71,18 @@ export default function ProjectLivePreview({
     });
 
     tl.to(browserRef.current, {
-      y: 40, opacity: 0, scale: 0.97, duration: 0.4, ease: 'power3.inOut',
-    })
-    .to(overlayRef.current, {
-      opacity: 0, duration: 0.3, ease: 'power2.inOut',
-    }, '-=0.2');
+      y: 28,
+      opacity: 0,
+      scale: 0.98,
+      duration: 0.32,
+      ease: 'power3.inOut',
+    }).to(
+      overlayRef.current,
+      { opacity: 0, duration: 0.25, ease: 'power2.inOut' },
+      '-=0.15'
+    );
   }, [onClose]);
 
-  // Escape key
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -89,27 +92,16 @@ export default function ProjectLivePreview({
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, handleClose]);
 
-  // Fullscreen toggle
   const toggleFullscreen = useCallback(() => {
     if (!browserRef.current) return;
-    if (!isFullscreen) {
+    if (!document.fullscreenElement) {
       browserRef.current.requestFullscreen?.();
+      setIsFullscreen(true);
     } else {
       document.exitFullscreen?.();
+      setIsFullscreen(false);
     }
-    setIsFullscreen(!isFullscreen);
-  }, [isFullscreen]);
-
-  // iframe load handler
-  const handleIframeLoad = () => {
-    setIsLoading(false);
-  };
-
-  // iframe error
-  const handleIframeError = () => {
-    setIsLoading(false);
-    setEmbedFailed(true);
-  };
+  }, []);
 
   if (!isOpen) return null;
 
@@ -119,8 +111,7 @@ export default function ProjectLivePreview({
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 md:p-8"
-      style={{ background: 'rgba(0, 0, 0, 0.85)' }}
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-6 md:p-10 bg-black/88 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === overlayRef.current) handleClose();
       }}
@@ -130,75 +121,72 @@ export default function ProjectLivePreview({
     >
       <div
         ref={browserRef}
-        className="w-full max-w-6xl h-[85vh] flex flex-col rounded-lg overflow-hidden border border-[var(--color-border)]"
-        style={{ background: 'var(--color-bg-primary)' }}
+        className="w-full max-w-6xl h-[86vh] flex flex-col border border-white/15 bg-[#0B0C0E] overflow-hidden shadow-2xl"
       >
-        {/* Browser Chrome */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)]"
-          style={{ background: 'var(--color-bg-secondary)' }}
-        >
-          {/* Traffic lights */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleClose}
-              className="w-3 h-3 rounded-full bg-[#FF5F57] hover:brightness-110 transition-all"
-              aria-label={t('project.close')}
+        {/* Minimalist Exhibition Chrome */}
+        <div className="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 border-b border-white/[0.09] bg-[#101215]">
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className="w-1.5 h-1.5 rounded-full shrink-0"
+              style={{ backgroundColor: accentColor }}
             />
-            <div className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
-            <div className="w-3 h-3 rounded-full bg-[#28C840]" />
+            <span className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[var(--color-text-primary)] truncate">
+              {projectName}
+            </span>
           </div>
 
-          {/* Address bar */}
-          <div className="flex-1 mx-4 max-w-md">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-md text-xs"
-              style={{ background: 'var(--color-bg-elevated)', color: 'var(--color-text-secondary)' }}
-            >
-              <div className="w-3 h-3 rounded-full border border-[var(--color-text-secondary)] opacity-30" />
-              <span className="truncate font-mono text-[0.65rem]">
-                {previewUrl || liveUrl || projectName}
-              </span>
-            </div>
+          <div className="hidden md:flex items-center px-3 py-1 border border-white/[0.08] bg-[#0B0C0E] max-w-md flex-1">
+            <span className="truncate font-mono text-[10px] text-[var(--color-text-muted)]">
+              {previewUrl || liveUrl}
+            </span>
           </div>
 
-          {/* Controls */}
-          <div className="flex items-center gap-1">
-            {/* View mode switcher */}
+          <div className="flex items-center gap-1 shrink-0">
             <button
+              type="button"
               onClick={() => setViewMode('desktop')}
-              className={`p-1.5 rounded transition-colors ${viewMode === 'desktop' ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'}`}
+              className={`p-2 transition-colors cursor-pointer ${
+                viewMode === 'desktop'
+                  ? 'text-[var(--color-text-primary)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'
+              }`}
               aria-label={t('project.desktop')}
               title={t('project.desktop')}
             >
               <Monitor size={14} />
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('mobile')}
-              className={`p-1.5 rounded transition-colors ${viewMode === 'mobile' ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'}`}
+              className={`p-2 transition-colors cursor-pointer ${
+                viewMode === 'mobile'
+                  ? 'text-[var(--color-text-primary)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]'
+              }`}
               aria-label={t('project.mobile')}
               title={t('project.mobile')}
             >
               <Smartphone size={14} />
             </button>
 
-            <div className="w-[1px] h-4 bg-[var(--color-border)] mx-1" />
+            <div className="w-px h-4 bg-white/10 mx-1" />
 
-            {/* Fullscreen */}
             <button
+              type="button"
               onClick={toggleFullscreen}
-              className="p-1.5 rounded text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+              className="p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
               aria-label={t('project.fullscreen')}
               title={t('project.fullscreen')}
             >
               {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
             </button>
 
-            {/* External link */}
             {liveUrl && (
               <a
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1.5 rounded text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                className="p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
                 aria-label={t('project.visitSite')}
                 title={t('project.visitSite')}
               >
@@ -206,65 +194,60 @@ export default function ProjectLivePreview({
               </a>
             )}
 
-            {/* Close */}
             <button
+              type="button"
               onClick={handleClose}
-              className="p-1.5 rounded text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors ml-1"
+              className="p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer ml-1"
               aria-label={t('project.close')}
             >
-              <X size={14} />
+              <X size={15} />
             </button>
           </div>
         </div>
 
-        {/* Content area */}
-        <div className="flex-1 relative flex items-center justify-center overflow-hidden"
-          style={{ background: viewMode === 'mobile' ? 'var(--color-bg-secondary)' : 'transparent' }}
-        >
+        {/* Viewport area */}
+        <div className="flex-1 relative flex items-center justify-center overflow-hidden bg-[#101215]">
           {showIframe ? (
             <>
-              {/* Loading state */}
               {isLoading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 z-10"
-                  style={{ background: 'var(--color-bg-primary)' }}
-                >
-                  <Loader2 size={24} className="animate-spin" style={{ color: accentColor }} />
-                  <span className="text-label">{t('project.loading')}</span>
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 z-10 bg-[#0B0C0E]">
+                  <Loader2 size={20} className="animate-spin" style={{ color: accentColor }} />
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-text-muted)]">
+                    {t('project.loading')}
+                  </span>
                 </div>
               )}
 
-              {/* iframe */}
               <div
                 className="h-full transition-all duration-500 ease-out"
                 style={{
                   width: iframeWidth,
-                  ...(viewMode === 'mobile' ? {
-                    maxWidth: '375px',
-                    margin: '0 auto',
-                    borderLeft: '1px solid var(--color-border)',
-                    borderRight: '1px solid var(--color-border)',
-                  } : {}),
+                  maxWidth: viewMode === 'mobile' ? '375px' : '100%',
+                  borderLeft: viewMode === 'mobile' ? '1px solid rgba(255,255,255,0.1)' : undefined,
+                  borderRight: viewMode === 'mobile' ? '1px solid rgba(255,255,255,0.1)' : undefined,
                 }}
               >
                 <iframe
                   ref={iframeRef}
                   src={previewUrl!}
-                  className="w-full h-full border-0"
+                  className="w-full h-full border-0 bg-white"
                   title={`${projectName} preview`}
-                  onLoad={handleIframeLoad}
-                  onError={handleIframeError}
+                  onLoad={() => setIsLoading(false)}
+                  onError={() => {
+                    setIsLoading(false);
+                    setEmbedFailed(true);
+                  }}
                   sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
                   loading="lazy"
                 />
               </div>
             </>
           ) : (
-            /* Fallback when embed is not available */
             <div className="flex flex-col items-center justify-center gap-6 p-8 text-center">
-              <div className="w-16 h-16 rounded-full border border-[var(--color-border)] flex items-center justify-center">
-                <Monitor size={24} className="text-[var(--color-text-secondary)]" />
+              <div className="w-14 h-14 border border-white/15 flex items-center justify-center">
+                <Monitor size={20} className="text-[var(--color-text-secondary)]" />
               </div>
-              <p className="text-body max-w-sm">
+              <p className="text-body max-w-sm text-sm">
                 {t('project.previewUnavailable')}
               </p>
               {liveUrl && (
@@ -274,23 +257,24 @@ export default function ProjectLivePreview({
                   rel="noopener noreferrer"
                   className="preview-btn preview-btn-primary"
                 >
-                  <ExternalLink size={13} />
-                  {t('project.visitSite')}
+                  <ExternalLink size={12} />
+                  <span>{t('project.visitSite')}</span>
                 </a>
               )}
             </div>
           )}
         </div>
 
-        {/* Bottom status bar */}
-        <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--color-border)] text-[0.6rem]"
-          style={{ background: 'var(--color-bg-secondary)', fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}
-        >
-          <span>{projectName}</span>
-          <div className="flex items-center gap-3">
-            <span>{viewMode === 'desktop' ? '1920 × 1080' : '375 × 812'}</span>
-            <div className="w-1.5 h-1.5 rounded-full" style={{ background: isLoading ? '#FEBC2E' : '#28C840' }} />
-          </div>
+        {/* Bottom Status Bar */}
+        <div className="flex items-center justify-between px-4 sm:px-5 py-2 border-t border-white/[0.08] bg-[#101215] font-mono text-[9.5px] tracking-[0.18em] uppercase text-[var(--color-text-muted)]">
+          <span>{viewMode === 'desktop' ? '1920 × 1080' : '375 × 812'}</span>
+          <span className="flex items-center gap-2">
+            <span
+              className="w-1.5 h-1.5 rounded-full"
+              style={{ backgroundColor: isLoading ? '#8D94A0' : '#F2F1EC' }}
+            />
+            {isLoading ? t('project.loading') : 'Ready'}
+          </span>
         </div>
       </div>
     </div>

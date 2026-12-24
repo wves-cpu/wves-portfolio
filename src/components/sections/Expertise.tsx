@@ -19,34 +19,50 @@ export default function Expertise() {
     if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Section heading animation
       const headingLines = sectionRef.current?.querySelectorAll('.expertise-heading-line');
       if (headingLines) {
-        gsap.fromTo(headingLines, { y: 60, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 1, stagger: 0.12, ease: 'power4.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', once: true },
-        });
+        gsap.fromTo(
+          headingLines,
+          { yPercent: 105, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.0,
+            stagger: 0.1,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', once: true },
+          }
+        );
       }
 
-      // Skill items — staggered from different directions
-      const skillItems = sectionRef.current?.querySelectorAll('.skill-item');
-      if (skillItems) {
-        gsap.fromTo(skillItems, { y: 50, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-          scrollTrigger: { trigger: skillItems[0], start: 'top 85%', once: true },
-        });
-      }
-
-      // Divider lines expand
       const dividers = sectionRef.current?.querySelectorAll('.skill-divider');
-      if (dividers) {
-        dividers.forEach((d, i) => {
-          gsap.fromTo(d, { scaleX: 0 }, {
-            scaleX: 1, duration: 0.8, ease: 'power4.inOut',
-            delay: i * 0.05,
+      dividers?.forEach((d) => {
+        gsap.fromTo(
+          d,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            ease: 'power4.inOut',
             scrollTrigger: { trigger: d, start: 'top 92%', once: true },
-          });
-        });
+          }
+        );
+      });
+
+      const items = sectionRef.current?.querySelectorAll('.skill-row');
+      if (items) {
+        gsap.fromTo(
+          items,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.07,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: items[0], start: 'top 88%', once: true },
+          }
+        );
       }
     }, sectionRef);
 
@@ -57,86 +73,88 @@ export default function Expertise() {
     <section
       ref={sectionRef}
       id="expertise"
-      className="section-padding relative"
+      className="section-padding relative bg-[var(--color-bg-primary)]"
     >
-      <div className="max-w-[1400px] mx-auto">
+      <div className="cinema-container">
         {/* Section Header */}
-        <div className="mb-20 md:mb-28">
+        <div className="mb-16 md:mb-24">
           <div className="flex items-center gap-3 mb-6">
-            <div className="accent-dot" />
+            <span className="accent-dot" />
             <p className="text-label">{t('expertise.label')}</p>
           </div>
-          <div className="section-divider mb-12" />
-          <h2 className="heading-display heading-lg">
-            <span className="expertise-heading-line block">{t('expertise.heading.line1')}</span>
-            <span className="expertise-heading-line block mt-1">{t('expertise.heading.line2')}</span>
+          <div className="section-divider mb-10 md:mb-14" />
+          <h2 className="heading-display heading-lg max-w-4xl">
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="expertise-heading-line block text-[var(--color-text-primary)]">
+                {t('expertise.heading.line1')}
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span className="expertise-heading-line block text-silver">
+                {t('expertise.heading.line2')}
+              </span>
+            </span>
           </h2>
         </div>
 
-        {/* Skills — large typographic list */}
-        <div className="space-y-0">
-          {skills.map((skill, index) => (
-            <div key={skill.name}>
-              <div
-                className="skill-divider h-[1px] bg-[var(--color-border)]"
-                style={{ transformOrigin: 'left center' }}
-              />
-              <div
-                className="skill-item py-8 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-4 group cursor-default relative"
-                onMouseEnter={() => setHoveredSkill(skill.name)}
-                onMouseLeave={() => setHoveredSkill(null)}
-              >
-                {/* Left: number + name */}
-                <div className="flex items-baseline gap-6 md:gap-8">
-                  <span className="text-mono text-[var(--color-text-secondary)] opacity-30 text-xs w-6">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3
-                    className={`text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight transition-all duration-500 ${
-                      hoveredSkill === skill.name
-                        ? 'text-[var(--color-text-primary)] translate-x-3'
-                        : hoveredSkill !== null
-                        ? 'text-[var(--color-text-secondary)] opacity-30'
-                        : 'text-[var(--color-text-primary)]'
-                    }`}
-                    style={{ fontFamily: 'var(--font-display)' }}
-                  >
-                    {skill.name}
-                  </h3>
-                </div>
-
-                {/* Right: category + expanding line */}
-                <div className="flex items-center gap-4">
-                  <div
-                    className={`h-[1px] bg-[var(--color-accent-violet)] transition-all duration-500 ${
-                      hoveredSkill === skill.name ? 'w-12 opacity-100' : 'w-0 opacity-0'
-                    }`}
-                  />
-                  <span
-                    className={`text-label transition-all duration-500 whitespace-nowrap ${
-                      hoveredSkill === skill.name
-                        ? 'opacity-100 translate-x-0'
-                        : 'opacity-0 translate-x-4'
-                    }`}
-                    style={{ color: 'var(--color-accent-violet)' }}
-                  >
-                    {skill.category[language]}
-                  </span>
-                </div>
-
-                {/* Background highlight on hover */}
+        {/* Monumental Typographic Skill Index */}
+        <div>
+          {skills.map((skill, index) => {
+            const isHovered = hoveredSkill === skill.name;
+            const isDimmed = hoveredSkill !== null && !isHovered;
+            return (
+              <div key={skill.name}>
                 <div
-                  className={`absolute inset-0 -mx-4 rounded-sm transition-opacity duration-500 pointer-events-none ${
-                    hoveredSkill === skill.name ? 'opacity-100' : 'opacity-0'
-                  }`}
-                  style={{
-                    background: 'linear-gradient(90deg, rgba(146,117,255,0.03) 0%, transparent 100%)',
-                  }}
+                  className="skill-divider h-px bg-[var(--color-border)]"
+                  style={{ transformOrigin: 'left center' }}
                 />
+                <div
+                  className="skill-row relative py-7 md:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-default transition-colors duration-500"
+                  onMouseEnter={() => setHoveredSkill(skill.name)}
+                  onMouseLeave={() => setHoveredSkill(null)}
+                >
+                  <div className="flex items-baseline gap-6 md:gap-12">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-[var(--color-text-muted)] tabular-nums w-6">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3
+                      className={`text-[clamp(1.9rem,4.8vw,4.4rem)] font-medium leading-none tracking-[-0.03em] transition-all duration-500 ${
+                        isHovered
+                          ? 'text-[var(--color-text-primary)] translate-x-3'
+                          : isDimmed
+                          ? 'text-[var(--color-text-muted)] opacity-45'
+                          : 'text-[var(--color-text-primary)]'
+                      }`}
+                      style={{ fontFamily: 'var(--font-display)' }}
+                    >
+                      {skill.name}
+                    </h3>
+                  </div>
+
+                  <div className="flex items-center gap-4 pl-12 sm:pl-0">
+                    <span
+                      className={`hidden md:block h-px bg-[var(--color-accent)] transition-all duration-500 ${
+                        isHovered ? 'w-12 opacity-100' : 'w-0 opacity-0'
+                      }`}
+                    />
+                    <span
+                      className={`font-mono text-[10.5px] tracking-[0.2em] uppercase transition-colors duration-400 ${
+                        isHovered
+                          ? 'text-[var(--color-accent)]'
+                          : 'text-[var(--color-text-muted)]'
+                      }`}
+                    >
+                      {skill.category[language]}
+                    </span>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-          <div className="skill-divider h-[1px] bg-[var(--color-border)]" style={{ transformOrigin: 'left center' }} />
+            );
+          })}
+          <div
+            className="skill-divider h-px bg-[var(--color-border)]"
+            style={{ transformOrigin: 'left center' }}
+          />
         </div>
       </div>
     </section>

@@ -13,28 +13,35 @@ export default function LanguageSwitcher() {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div 
-      className="inline-flex items-center gap-1 p-1 rounded-full bg-[#12141a]/90 border border-white/10 backdrop-blur-md shadow-lg"
-      role="radiogroup" 
+    <div
+      className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase"
+      role="radiogroup"
       aria-label="Language selection"
     >
-      {LANGUAGES.map((lang) => {
+      {LANGUAGES.map((lang, idx) => {
         const isActive = language === lang.code;
         return (
-          <button
-            key={lang.code}
-            onClick={() => setLanguage(lang.code)}
-            className={`px-3 py-1 text-[11px] font-mono tracking-wider uppercase transition-all duration-300 rounded-full select-none cursor-pointer ${
-              isActive
-                ? 'bg-gradient-to-r from-[var(--color-accent-violet)] to-[var(--color-accent-blue)] text-white font-bold shadow-md shadow-purple-500/20'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
-            role="radio"
-            aria-checked={isActive}
-            aria-label={lang.label}
-          >
-            {lang.label}
-          </button>
+          <div key={lang.code} className="inline-flex items-center gap-2">
+            <button
+              onClick={() => setLanguage(lang.code)}
+              className={`cursor-pointer transition-colors duration-300 py-1 ${
+                isActive
+                  ? 'text-[var(--color-text-primary)]'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]'
+              }`}
+              role="radio"
+              aria-checked={isActive}
+              aria-label={lang.label}
+              data-cursor="interactive"
+            >
+              <span className={isActive ? 'border-b border-[var(--color-accent)] pb-0.5' : ''}>
+                {lang.label}
+              </span>
+            </button>
+            {idx < LANGUAGES.length - 1 && (
+              <span className="text-white/15 select-none" aria-hidden="true">/</span>
+            )}
+          </div>
         );
       })}
     </div>

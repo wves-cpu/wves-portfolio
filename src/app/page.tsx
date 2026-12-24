@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { LanguageProvider } from '@/hooks/useLanguage';
 import SmoothScroll from '@/components/motion/SmoothScroll';
@@ -9,7 +9,6 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
-import SelectedWork from '@/components/sections/SelectedWork';
 import Expertise from '@/components/sections/Expertise';
 import Education from '@/components/sections/Education';
 import Contact from '@/components/sections/Contact';
@@ -24,10 +23,11 @@ const CustomCursor = dynamic(() => import('@/components/motion/CustomCursor'), {
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
+  const handleComplete = useCallback(() => setIsLoading(false), []);
 
   return (
     <LanguageProvider>
-      {isLoading && <Preloader onComplete={() => setIsLoading(false)} />}
+      {isLoading && <Preloader onComplete={handleComplete} />}
       <CustomCursor />
       <SmoothScroll>
         <ScrollProgress />
@@ -35,7 +35,6 @@ export default function Home() {
         <main>
           <Hero />
           <About />
-          <SelectedWork />
           <Expertise />
           <Education />
           <Contact />

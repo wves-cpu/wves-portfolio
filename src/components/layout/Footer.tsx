@@ -1,26 +1,30 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
+
+const emptySubscribe = () => () => {};
 
 export default function Footer() {
   const { t } = useLanguage();
-  const [year, setYear] = useState('');
-
-  useEffect(() => {
-    setYear(String(new Date().getFullYear()));
-  }, []);
+  const year = useSyncExternalStore(
+    emptySubscribe,
+    () => String(new Date().getFullYear()),
+    () => ''
+  );
 
   return (
-    <footer className="py-10 px-6 md:px-10 lg:px-16 border-t border-[var(--color-border)] bg-[#07080a]">
-      <div className="max-w-[1400px] mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-4">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-primary)]">
+      <div className="cinema-container py-8 md:py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="accent-dot" />
-          <p className="text-label text-white/80">{t('footer.credit')}</p>
+          <span className="accent-dot" />
+          <p className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[var(--color-text-secondary)]">
+            {t('footer.credit')}
+          </p>
         </div>
-        <div className="flex items-center gap-6 font-mono text-[11px] text-white/40">
+        <div className="flex items-center gap-5 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-text-muted)]">
           <span>TASHKENT // UTC+5</span>
-          {year && <span>{year} EDITION</span>}
+          {year && <span>{year}</span>}
         </div>
       </div>
     </footer>

@@ -16,30 +16,30 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
+      touchMultiplier: 1.6,
       infinite: false,
+      smoothWheel: true,
     });
 
     lenisRef.current = lenis;
-
-    // Sync Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const updateLenis = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
 
+    gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
-    // Expose lenis to window for navigation scrolling
-    (window as any).__lenis = lenis;
+    (window as unknown as { __lenis?: Lenis | null }).__lenis = lenis;
 
     return () => {
+      gsap.ticker.remove(updateLenis);
       lenis.destroy();
       lenisRef.current = null;
-      (window as any).__lenis = null;
+      (window as unknown as { __lenis?: Lenis | null }).__lenis = null;
     };
   }, [reducedMotion]);
 

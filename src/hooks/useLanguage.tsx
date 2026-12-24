@@ -15,10 +15,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>('en');
 
   useEffect(() => {
-    const saved = localStorage.getItem('wves-language') as Language;
-    if (saved && (saved === 'en' || saved === 'ru' || saved === 'uz')) {
-      setLanguageState(saved);
-      document.documentElement.lang = saved;
+    const saved = localStorage.getItem('wves-language') as Language | null;
+    if (saved && saved !== 'en' && (saved === 'ru' || saved === 'uz')) {
+      const id = window.requestAnimationFrame(() => {
+        setLanguageState(saved);
+        document.documentElement.lang = saved;
+      });
+      return () => window.cancelAnimationFrame(id);
     }
   }, []);
 

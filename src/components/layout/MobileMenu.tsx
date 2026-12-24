@@ -11,10 +11,10 @@ interface MobileMenuProps {
 }
 
 const NAV_ITEMS = [
-  { key: 'nav.work', href: '#work' },
-  { key: 'nav.about', href: '#about' },
-  { key: 'nav.expertise', href: '#expertise' },
-  { key: 'nav.contact', href: '#contact' },
+  { index: '01', key: 'nav.work', href: '#work' },
+  { index: '02', key: 'nav.about', href: '#about' },
+  { index: '03', key: 'nav.expertise', href: '#expertise' },
+  { index: '04', key: 'nav.contact', href: '#contact' },
 ];
 
 export default function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuProps) {
@@ -23,40 +23,41 @@ export default function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuPr
   const linksRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!menuRef.current) return;
+    const menu = menuRef.current;
+    if (!menu) return;
 
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      gsap.set(menuRef.current, { display: 'flex' });
+      gsap.set(menu, { display: 'flex' });
       gsap.fromTo(
-        menuRef.current,
-        { clipPath: 'inset(0 0 100% 0)' },
-        { clipPath: 'inset(0 0 0% 0)', duration: 0.6, ease: 'power4.inOut' }
+        menu,
+        { clipPath: 'inset(0% 0% 100% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'expo.inOut' }
       );
 
       const links = linksRef.current?.querySelectorAll('.mobile-nav-link');
       if (links) {
         gsap.fromTo(
           links,
-          { y: 60, opacity: 0 },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.08,
+            duration: 0.55,
+            stagger: 0.06,
             ease: 'power3.out',
-            delay: 0.3,
+            delay: 0.2,
           }
         );
       }
     } else {
       document.body.style.overflow = '';
-      gsap.to(menuRef.current, {
-        clipPath: 'inset(0 0 100% 0)',
-        duration: 0.5,
-        ease: 'power4.inOut',
+      gsap.to(menu, {
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 0.45,
+        ease: 'expo.inOut',
         onComplete: () => {
-          if (menuRef.current) gsap.set(menuRef.current, { display: 'none' });
+          gsap.set(menu, { display: 'none' });
         },
       });
     }
@@ -66,7 +67,6 @@ export default function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuPr
     };
   }, [isOpen]);
 
-  // Keyboard trap
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -79,23 +79,35 @@ export default function MobileMenu({ isOpen, onClose, onNavigate }: MobileMenuPr
   return (
     <div
       ref={menuRef}
-      className="mobile-menu md:hidden"
-      style={{ display: 'none', clipPath: 'inset(0 0 100% 0)' }}
+      className="mobile-menu md:hidden px-6"
+      style={{ display: 'none', clipPath: 'inset(0% 0% 100% 0%)' }}
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
     >
-      <div ref={linksRef} className="flex flex-col items-center gap-8">
+      <div ref={linksRef} className="w-full max-w-sm flex flex-col">
         {NAV_ITEMS.map((item) => (
           <button
             key={item.key}
+            type="button"
             onClick={() => onNavigate(item.href)}
-            className="mobile-nav-link text-4xl font-bold tracking-tight opacity-0"
-            style={{ fontFamily: 'var(--font-display)' }}
+            className="mobile-nav-link group flex items-baseline justify-between py-5 border-b border-white/10 text-left opacity-0 cursor-pointer"
           >
-            {t(item.key)}
+            <span
+              className="heading-display text-3xl sm:text-4xl text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors"
+            >
+              {t(item.key)}
+            </span>
+            <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--color-text-muted)]">
+              {item.index}
+            </span>
           </button>
         ))}
+      </div>
+
+      <div className="absolute bottom-8 left-6 right-6 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-text-muted)]">
+        <span>wves.</span>
+        <span>TASHKENT // UTC+5</span>
       </div>
     </div>
   );

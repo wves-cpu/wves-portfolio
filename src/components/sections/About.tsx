@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Layers, Sparkles, Code2, Zap, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { Terminal, Shield, Zap, Layers, Sparkles, Code2, Cpu, CheckCircle2, ArrowRight } from 'lucide-react';
+import { projects } from '@/data/projects';
+import { skills } from '@/data/skills';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,80 +15,81 @@ export default function About() {
   const { t } = useLanguage();
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const headingLeftRef = useRef<HTMLDivElement>(null);
-  const contentRightRef = useRef<HTMLDivElement>(null);
-  const dividerRef = useRef<HTMLDivElement>(null);
-  const dossierRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<'stack' | 'education' | 'methods'>('stack');
+
+  const stats = [
+    { value: projects.length, label: t('about.stat.projects') },
+    { value: skills.length, label: t('about.stat.skills') },
+    { value: 2, label: t('about.stat.programs') },
+    { value: 3, label: t('about.stat.languages') },
+  ];
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Divider line
-      if (dividerRef.current) {
-        gsap.fromTo(dividerRef.current, { scaleX: 0 }, {
-          scaleX: 1,
-          duration: 1.2,
-          ease: 'power4.inOut',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 85%',
-            once: true,
-          },
-        });
+      const topRule = sectionRef.current?.querySelector('.about-top-rule');
+      if (topRule) {
+        gsap.fromTo(
+          topRule,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 1.15,
+            ease: 'power4.inOut',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 84%', once: true },
+          }
+        );
       }
 
-      // Left heading
-      const headingLines = headingLeftRef.current?.querySelectorAll('.about-heading-line');
+      const headingLines = sectionRef.current?.querySelectorAll('.about-heading-line');
       if (headingLines) {
-        gsap.fromTo(headingLines, { y: 80, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.15,
-          ease: 'power4.out',
-          scrollTrigger: {
-            trigger: headingLeftRef.current,
-            start: 'top 80%',
-            once: true,
-          },
+        gsap.fromTo(
+          headingLines,
+          { yPercent: 105, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.0,
+            stagger: 0.12,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: headingLines[0], start: 'top 85%', once: true },
+          }
+        );
+      }
+
+      const items = sectionRef.current?.querySelectorAll('.about-reveal');
+      if (items) {
+        items.forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            }
+          );
         });
       }
 
-      // Right content
-      const contentEls = contentRightRef.current?.querySelectorAll('.about-content-item');
-      if (contentEls) {
-        gsap.fromTo(contentEls, { y: 40, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.12,
+      // Animated real factual counters
+      const statEls = sectionRef.current?.querySelectorAll<HTMLElement>('.about-stat-num');
+      statEls?.forEach((el) => {
+        const target = Number(el.dataset.target || '0');
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: target,
+          duration: 1.2,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: contentRightRef.current,
-            start: 'top 80%',
-            once: true,
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          onUpdate: () => {
+            el.textContent = String(Math.round(counter.val)).padStart(2, '0');
           },
         });
-      }
-
-      // Dossier & Pillars animation
-      const cards = sectionRef.current?.querySelectorAll('.about-card');
-      if (cards) {
-        gsap.fromTo(cards, { y: 50, opacity: 0 }, {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: cards[0],
-            start: 'top 85%',
-            once: true,
-          },
-        });
-      }
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -94,22 +97,26 @@ export default function About() {
 
   const pillars = [
     {
-      icon: <Layers className="text-[var(--color-accent-violet)]" size={20} />,
+      index: '01',
+      icon: <Layers size={16} className="text-[var(--color-accent)]" />,
       title: t('about.pillar1.title'),
       desc: t('about.pillar1.desc'),
     },
     {
-      icon: <Sparkles className="text-[var(--color-accent-blue)]" size={20} />,
+      index: '02',
+      icon: <Sparkles size={16} className="text-[var(--color-accent)]" />,
       title: t('about.pillar2.title'),
       desc: t('about.pillar2.desc'),
     },
     {
-      icon: <Code2 className="text-emerald-400" size={20} />,
+      index: '03',
+      icon: <Code2 size={16} className="text-[var(--color-accent)]" />,
       title: t('about.pillar3.title'),
       desc: t('about.pillar3.desc'),
     },
     {
-      icon: <Zap className="text-amber-400" size={20} />,
+      index: '04',
+      icon: <Zap size={16} className="text-[var(--color-accent)]" />,
       title: t('about.pillar4.title'),
       desc: t('about.pillar4.desc'),
     },
@@ -122,116 +129,150 @@ export default function About() {
     { step: t('about.workflow.step4'), desc: t('about.workflow.desc4') },
   ];
 
+  const tabs: { id: 'stack' | 'education' | 'methods'; label: string }[] = [
+    { id: 'stack', label: t('about.tab.stack') },
+    { id: 'education', label: t('about.tab.education') },
+    { id: 'methods', label: t('about.tab.methods') },
+  ];
+
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="section-padding relative"
+      className="section-padding relative bg-[var(--color-bg-secondary)]"
     >
-      <div className="max-w-[1400px] mx-auto">
+      <div className="cinema-container relative z-10">
         {/* Section Header */}
-        <div className="mb-16 md:mb-24">
+        <div className="mb-14 md:mb-20">
           <div className="flex items-center gap-3 mb-6">
-            <div className="accent-dot" />
+            <span className="accent-dot" />
             <p className="text-label">{t('about.label')}</p>
           </div>
-          <div ref={dividerRef} className="section-divider" style={{ transformOrigin: 'left center' }} />
+          <div
+            className="about-top-rule section-divider"
+            style={{ transformOrigin: 'left center' }}
+          />
         </div>
 
-        {/* Narrative Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-20 md:mb-28">
-          {/* Left Column: Heading */}
-          <div ref={headingLeftRef} className="lg:col-span-5">
+        {/* Asymmetric Manifesto Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 mb-16 md:mb-24">
+          <div className="lg:col-span-6">
             <h2 className="heading-display heading-lg">
-              <span className="about-heading-line block overflow-hidden">
-                {t('about.heading.line1')}
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span className="about-heading-line block text-[var(--color-text-primary)]">
+                  {t('about.heading.line1')}
+                </span>
               </span>
-              <span className="about-heading-line block overflow-hidden mt-2 gradient-text-accent">
-                {t('about.heading.line2')}
+              <span className="block overflow-hidden pb-[0.08em]">
+                <span className="about-heading-line block text-silver">
+                  {t('about.heading.line2')}
+                </span>
               </span>
             </h2>
-
-            {/* Quick Tagline */}
-            <div className="mt-8 pt-6 border-t border-white/10 flex items-center gap-4">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-xs uppercase text-white/60 tracking-wider">
-                Full-Stack Developer // Mars IT School Alum
-              </span>
-            </div>
           </div>
 
-          {/* Right Column: In-Depth Bio */}
-          <div ref={contentRightRef} className="lg:col-span-7 flex flex-col gap-6 lg:pt-2">
-            <p className="about-content-item text-body text-base md:text-lg leading-relaxed text-white/90">
+          <div className="lg:col-span-6 flex flex-col gap-5 lg:pt-2 max-w-[58ch]">
+            <p className="about-reveal text-[1.05rem] md:text-[1.2rem] leading-[1.65] text-[var(--color-text-primary)]">
               {t('about.description')}
             </p>
-            <p className="about-content-item text-body text-sm md:text-base leading-relaxed text-white/70">
+            <p className="about-reveal text-body text-[0.95rem] md:text-[1rem]">
               {t('about.p1')}
             </p>
-            <p className="about-content-item text-body text-sm md:text-base leading-relaxed text-white/70">
+            <p className="about-reveal text-body text-[0.95rem] md:text-[1rem]">
               {t('about.p2')}
             </p>
           </div>
         </div>
 
-        {/* Developer Dossier / Interactive Terminal HUD */}
-        <div 
-          ref={dossierRef}
-          className="about-card rounded-2xl border border-white/10 bg-[#0e1017]/90 backdrop-blur-xl overflow-hidden shadow-2xl mb-24 md:mb-32"
-        >
-          {/* Terminal Titlebar */}
-          <div className="px-6 py-4 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Terminal size={15} className="text-[var(--color-accent-violet)]" />
-              <span className="font-mono text-xs font-semibold text-white/90 tracking-wider uppercase">
-                {t('about.dossier.title')} // wves.sys
-              </span>
+        {/* Factual Exhibition Metrics Strip */}
+        <div className="about-reveal grid grid-cols-2 lg:grid-cols-4 border-y border-[var(--color-border)] mb-20 md:mb-28">
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`py-8 md:py-10 px-4 md:px-6 ${
+                i < stats.length - 1 ? 'border-r border-[var(--color-border)]' : ''
+              } ${i < 2 ? 'border-b lg:border-b-0 border-[var(--color-border)]' : ''} ${
+                i === 1 ? 'border-r-0 lg:border-r' : ''
+              }`}
+            >
+              <div
+                className="about-stat-num font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-[-0.04em] tabular-nums text-[var(--color-text-primary)] mb-2"
+                style={{ fontFamily: 'var(--font-display)' }}
+                data-target={stat.value}
+              >
+                {String(stat.value).padStart(2, '0')}
+              </div>
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-text-muted)]">
+                {stat.label}
+              </div>
             </div>
-            {/* Tabs */}
-            <div className="flex items-center gap-2 font-mono text-[10px]">
-              <button 
-                onClick={() => setActiveTab('stack')}
-                className={`px-3.5 py-1.5 rounded-md transition-all cursor-pointer ${activeTab === 'stack' ? 'bg-white/15 text-white font-bold border border-white/20' : 'text-white/40 hover:text-white'}`}
-              >
-                // STACK
-              </button>
-              <button 
-                onClick={() => setActiveTab('education')}
-                className={`px-3.5 py-1.5 rounded-md transition-all cursor-pointer ${activeTab === 'education' ? 'bg-white/15 text-white font-bold border border-white/20' : 'text-white/40 hover:text-white'}`}
-              >
-                // EDUCATION
-              </button>
-              <button 
-                onClick={() => setActiveTab('methods')}
-                className={`px-3.5 py-1.5 rounded-md transition-all cursor-pointer ${activeTab === 'methods' ? 'bg-white/15 text-white font-bold border border-white/20' : 'text-white/40 hover:text-white'}`}
-              >
-                // STANDARDS
-              </button>
+          ))}
+        </div>
+
+        {/* Editorial Dossier Panel */}
+        <div className="about-reveal border border-[var(--color-border)] bg-[var(--color-bg-primary)]/70 mb-20 md:mb-28">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-4 border-b border-[var(--color-border)]">
+            <span className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--color-text-secondary)]">
+              {t('about.dossier.title')} {'//'} wves.sys
+            </span>
+
+            <div className="flex items-center gap-6" role="tablist">
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`font-mono text-[10px] tracking-[0.18em] uppercase pb-1 transition-colors cursor-pointer border-b ${
+                      active
+                        ? 'text-[var(--color-text-primary)] border-[var(--color-accent)]'
+                        : 'text-[var(--color-text-muted)] border-transparent hover:text-[var(--color-text-secondary)]'
+                    }`}
+                    data-cursor="interactive"
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Terminal Content */}
-          <div className="p-6 md:p-8 font-mono text-xs">
+          <div className="p-6 md:p-10">
             {activeTab === 'stack' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="space-y-2">
-                  <span className="text-[10px] text-white/40 uppercase tracking-widest block">Frontend Core</span>
-                  <div className="text-white font-semibold text-sm">React, Next.js, TypeScript</div>
-                  <p className="text-white/50 text-[11px] font-sans">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                <div className="space-y-2.5">
+                  <span className="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] block">
+                    01 / Frontend Core
+                  </span>
+                  <div className="text-[var(--color-text-primary)] font-medium text-base">
+                    React, Next.js, TypeScript
+                  </div>
+                  <p className="text-body text-sm">
                     Modern component hierarchies, SSR/SSG rendering, Tailwind CSS, Lenis, GSAP motion.
                   </p>
                 </div>
-                <div className="space-y-2">
-                  <span className="text-[10px] text-white/40 uppercase tracking-widest block">Backend & APIs</span>
-                  <div className="text-white font-semibold text-sm">Node.js, Express, MongoDB</div>
-                  <p className="text-white/50 text-[11px] font-sans">
+                <div className="space-y-2.5">
+                  <span className="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] block">
+                    02 / Backend & APIs
+                  </span>
+                  <div className="text-[var(--color-text-primary)] font-medium text-base">
+                    Node.js, Express, MongoDB
+                  </div>
+                  <p className="text-body text-sm">
                     Structured collections, REST endpoints, secure data modeling, token authentication.
                   </p>
                 </div>
-                <div className="space-y-2">
-                  <span className="text-[10px] text-white/40 uppercase tracking-widest block">Tooling & Testing</span>
-                  <div className="text-white font-semibold text-sm">Postman, Git, Vercel</div>
-                  <p className="text-white/50 text-[11px] font-sans">
+                <div className="space-y-2.5">
+                  <span className="font-mono text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] block">
+                    03 / Tooling & Testing
+                  </span>
+                  <div className="text-[var(--color-text-primary)] font-medium text-base">
+                    Postman, Git, Vercel
+                  </div>
+                  <p className="text-body text-sm">
                     Rigorous API contract testing in Postman, continuous automated deployments.
                   </p>
                 </div>
@@ -239,24 +280,36 @@ export default function About() {
             )}
 
             {activeTab === 'education' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-4 rounded-lg bg-white/[0.02] border border-white/5">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[var(--color-accent-violet)] font-bold text-sm">Mars IT School</span>
-                    <span className="text-emerald-400 text-[10px] flex items-center gap-1"><CheckCircle2 size={11} /> Graduated</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="border-l border-[var(--color-accent)] pl-5 space-y-2">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[var(--color-text-primary)] font-medium text-base">
+                      Mars IT School
+                    </span>
+                    <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--color-text-secondary)] inline-flex items-center gap-1.5">
+                      <CheckCircle2 size={11} /> {t('about.status.graduated')}
+                    </span>
                   </div>
-                  <div className="text-white font-semibold text-xs mb-2">Frontend Development Course</div>
-                  <p className="text-white/50 text-[11px] font-sans leading-relaxed">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
+                    Frontend Development Course
+                  </div>
+                  <p className="text-body text-sm">
                     Comprehensive study of HTML5, CSS3, modern JavaScript ES6+, responsive layout engineering, and DOM mechanics.
                   </p>
                 </div>
-                <div className="p-4 rounded-lg bg-white/[0.02] border border-white/5">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-[var(--color-accent-blue)] font-bold text-sm">Mars IT School</span>
-                    <span className="text-emerald-400 text-[10px] flex items-center gap-1"><CheckCircle2 size={11} /> Graduated</span>
+                <div className="border-l border-white/25 pl-5 space-y-2">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[var(--color-text-primary)] font-medium text-base">
+                      Mars IT School
+                    </span>
+                    <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--color-text-secondary)] inline-flex items-center gap-1.5">
+                      <CheckCircle2 size={11} /> {t('about.status.graduated')}
+                    </span>
                   </div>
-                  <div className="text-white font-semibold text-xs mb-2">Frontend Pro Course</div>
-                  <p className="text-white/50 text-[11px] font-sans leading-relaxed">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
+                    Frontend Pro Course
+                  </div>
+                  <p className="text-body text-sm">
                     Advanced React patterns, state managers, complex application architecture, REST API integrations, and production optimizations.
                   </p>
                 </div>
@@ -264,22 +317,28 @@ export default function About() {
             )}
 
             {activeTab === 'methods' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div>
-                  <span className="text-emerald-400 text-xs font-bold block mb-1">01 // Zero Lag</span>
-                  <p className="text-white/60 text-[11px] font-sans">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                <div className="space-y-2">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-accent)] block">
+                    01 // Zero Lag
+                  </span>
+                  <p className="text-body text-sm">
                     All animations run via hardware-accelerated transforms with requestAnimationFrame sync.
                   </p>
                 </div>
-                <div>
-                  <span className="text-blue-400 text-xs font-bold block mb-1">02 // Type Safety</span>
-                  <p className="text-white/60 text-[11px] font-sans">
+                <div className="space-y-2">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-accent)] block">
+                    02 // Type Safety
+                  </span>
+                  <p className="text-body text-sm">
                     Strict TypeScript across components and data layers to eradicate runtime crashes.
                   </p>
                 </div>
-                <div>
-                  <span className="text-purple-400 text-xs font-bold block mb-1">03 // Mobile Native</span>
-                  <p className="text-white/60 text-[11px] font-sans">
+                <div className="space-y-2">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-accent)] block">
+                    03 // Mobile Native
+                  </span>
+                  <p className="text-body text-sm">
                     Touch-first gestures, responsive clamped typography, and graceful degradation.
                   </p>
                 </div>
@@ -288,57 +347,58 @@ export default function About() {
           </div>
         </div>
 
-        {/* Section Divider with Spacing */}
-        <div className="section-divider my-24 md:my-32 opacity-40" />
-
-        {/* 4 Pillars of Engineering */}
-        <div className="mb-24 md:mb-32">
-          <div className="flex items-center gap-3 mb-10">
-            <div className="accent-dot-blue" />
-            <h3 className="text-label text-white/90 text-xs font-bold tracking-wider">{t('about.philosophy.title')}</h3>
+        {/* 4 Engineering Pillars — Swiss 1px Hairline Grid */}
+        <div className="mb-20 md:mb-28">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="accent-dot" />
+            <h3 className="text-label">{t('about.philosophy.title')}</h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map((pillar, i) => (
-              <div 
-                key={i}
-                className="about-card p-7 rounded-2xl border border-white/10 bg-[#0d0f14]/80 backdrop-blur-md hover:border-white/25 transition-all duration-400 hover:-translate-y-1.5 group shadow-lg"
+          <div className="about-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--color-border)]">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.index}
+                className="group p-7 md:p-8 border-r border-b border-[var(--color-border)] bg-transparent hover:bg-white/[0.025] transition-colors duration-500 flex flex-col justify-between min-h-[210px]"
               >
-                <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                  {pillar.icon}
+                <div className="flex items-center justify-between mb-10">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-[var(--color-text-muted)]">
+                    {pillar.index}
+                  </span>
+                  <span className="opacity-70 group-hover:opacity-100 transition-opacity">
+                    {pillar.icon}
+                  </span>
                 </div>
-                <h4 className="text-white font-bold text-sm mb-2.5 font-sans tracking-tight">
-                  {pillar.title}
-                </h4>
-                <p className="text-white/50 text-xs font-sans leading-relaxed">
-                  {pillar.desc}
-                </p>
+                <div>
+                  <h4
+                    className="text-[var(--color-text-primary)] font-medium text-base tracking-[-0.01em] mb-2.5"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    {pillar.title}
+                  </h4>
+                  <p className="text-body text-[0.86rem] leading-[1.65]">
+                    {pillar.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Section Divider with Spacing */}
-        <div className="section-divider my-24 md:my-32 opacity-40" />
-
-        {/* Workflow Stages */}
-        <div className="pb-8">
-          <div className="flex items-center gap-3 mb-10">
-            <div className="accent-dot" />
-            <h3 className="text-label text-white/90 text-xs font-bold tracking-wider">{t('about.workflow.title')}</h3>
+        {/* 4 Workflow Stages — Clean Editorial Index */}
+        <div>
+          <div className="flex items-center gap-3 mb-8">
+            <span className="accent-dot" />
+            <h3 className="text-label">{t('about.workflow.title')}</h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {workflowSteps.map((step, i) => (
-              <div 
-                key={i}
-                className="about-card p-6 rounded-xl border border-white/10 bg-[#0d0f14]/60 backdrop-blur-sm hover:border-white/20 transition-all"
-              >
-                <span className="font-mono text-[11px] text-[var(--color-accent-violet)] font-bold block mb-3">
-                  {step.step}
+          <div className="about-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[var(--color-border)] pt-8">
+            {workflowSteps.map((item) => (
+              <div key={item.step} className="space-y-3">
+                <span className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[var(--color-text-primary)] block">
+                  {item.step}
                 </span>
-                <p className="text-white/60 text-xs font-sans leading-relaxed">
-                  {step.desc}
+                <p className="text-body text-[0.88rem] leading-[1.65]">
+                  {item.desc}
                 </p>
               </div>
             ))}

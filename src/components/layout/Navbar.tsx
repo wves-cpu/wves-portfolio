@@ -1,38 +1,48 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLanguage } from '@/hooks/useLanguage';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 import MobileMenu from '@/components/layout/MobileMenu';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
-  { key: 'nav.work', href: '#work' },
-  { key: 'nav.about', href: '#about' },
-  { key: 'nav.expertise', href: '#expertise' },
-  { key: 'nav.contact', href: '#contact' },
+  { index: '01', key: 'nav.work', href: '#work' },
+  { index: '02', key: 'nav.about', href: '#about' },
+  { index: '03', key: 'nav.expertise', href: '#expertise' },
+  { index: '04', key: 'nav.contact', href: '#contact' },
 ];
 
 export default function Navbar() {
   const { t } = useLanguage();
+  const pathname = usePathname();
+  const router = useRouter();
+  const reducedMotion = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [scrolledActive, setScrolledActive] = useState('');
+  const activeSection = pathname !== '/' ? 'work' : scrolledActive;
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
-    const sections = ['work', 'about', 'expertise', 'contact'];
+    if (pathname !== '/') return;
+
+    const sections = ['hero', 'about', 'expertise', 'contact'];
     const triggers: ScrollTrigger[] = [];
 
     sections.forEach((id) => {
@@ -41,132 +51,142 @@ export default function Navbar() {
       triggers.push(
         ScrollTrigger.create({
           trigger: el,
-          start: 'top center',
-          end: 'bottom center',
-          onEnter: () => setActiveSection(id),
-          onEnterBack: () => setActiveSection(id),
+          start: 'top 52%',
+          end: 'bottom 48%',
+          onEnter: () => setScrolledActive(id === 'hero' ? 'work' : id),
+          onEnterBack: () => setScrolledActive(id === 'hero' ? 'work' : id),
         })
       );
     });
 
-    return () => triggers.forEach((t) => t.kill());
-  }, []);
+    return () => triggers.forEach((tr) => tr.kill());
+  }, [pathname]);
 
   useEffect(() => {
-    if (!navRef.current) return;
-    gsap.fromTo(
-      navRef.current,
-      { y: -100, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 2.5 }
-    );
-  }, []);
+    if (!navRef.current || reducedMotion) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        navRef.current,
+        { y: -24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out', delay: 0.25 }
+      );
+    });
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   const handleNavClick = (href: string) => {
-    const el = document.querySelector(href);
+    setIsMobileMenuOpen(false);
+    const targetHref = href === '#work' ? '#hero' : href;
+    if (pathname !== '/') {
+      router.push(href === '#work' ? '/' : `/${href}`);
+      return;
+    }
+
+    const el = document.querySelector(targetHref);
     if (el) {
-      const lenis = (window as any).__lenis;
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: Element | number, opts?: object) => void } }).__lenis;
       if (lenis) {
-        lenis.scrollTo(el, { offset: -80, duration: 1.5 });
+        lenis.scrollTo(targetHref === '#hero' ? 0 : el, { offset: targetHref === '#hero' ? 0 : -64, duration: 1.35 });
       } else {
         el.scrollIntoView({ behavior: 'smooth' });
       }
     }
-    setIsMobileMenuOpen(false);
+  };
+
+  const handleBrandClick = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number, opts?: object) => void } }).__lenis;
+      if (lenis) lenis.scrollTo(0, { duration: 1.3 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
     <>
-      <nav
+      <header
         ref={navRef}
-        className={`fixed top-4 md:top-6 left-0 right-0 z-[998] transition-all duration-500 px-4 md:px-10 lg:px-16 pointer-events-none`}
-        role="navigation"
-        aria-label="Main navigation"
+        className={`fixed top-0 left-0 right-0 z-[998] transition-all duration-500 ${
+          isScrolled
+            ? 'bg-[#0B0C0E]/86 backdrop-blur-xl border-b border-white/[0.08]'
+            : 'bg-transparent border-b border-transparent'
+        }`}
       >
-        <div 
-          className={`max-w-[1400px] mx-auto w-full px-6 md:px-8 py-3.5 rounded-full transition-all duration-500 flex items-center justify-between pointer-events-auto ${
-            isScrolled
-              ? 'bg-[#090b10]/90 border border-white/15 backdrop-blur-xl shadow-2xl shadow-black/80'
-              : 'bg-[#0e1017]/75 border border-white/10 backdrop-blur-md shadow-lg shadow-black/50'
-          }`}
+        <nav
+          className="cinema-container h-16 md:h-[76px] flex items-center justify-between"
+          aria-label="Main navigation"
         >
-          {/* Brand + Cinematic Status */}
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => {
-                const lenis = (window as any).__lenis;
-                if (lenis) lenis.scrollTo(0, { duration: 1.5 });
-                else window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="text-lg md:text-xl font-bold tracking-tight text-white hover:text-[var(--color-accent-violet)] transition-colors flex items-center gap-1.5 cursor-pointer"
-              style={{ fontFamily: 'var(--font-display)' }}
-              aria-label="Scroll to top"
-            >
-              <span>wves</span>
-              <span className="text-[var(--color-accent-violet)]">.</span>
-            </button>
-            <div className="hidden lg:flex items-center gap-2 pl-4 border-l border-white/10 font-mono text-[10px] text-white/40">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-              <span>REC // 24FPS</span>
+          {/* Left: Minimal Brand Mark */}
+          <Link
+            href="/"
+            onClick={handleBrandClick}
+            className="text-lg md:text-xl font-semibold tracking-[-0.03em] text-[var(--color-text-primary)] hover:text-white transition-colors flex items-center gap-0.5"
+            style={{ fontFamily: 'var(--font-display)' }}
+            aria-label="wves. home"
+            data-cursor="interactive"
+          >
+            <span>wves</span>
+            <span className="text-[var(--color-accent)]">.</span>
+          </Link>
+
+          {/* Center / Right: Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-9 lg:gap-12">
+            <div className="flex items-center gap-7 lg:gap-9">
+              {NAV_ITEMS.map((item) => {
+                const sectionId = item.href.replace('#', '');
+                const isActive = activeSection === sectionId;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => handleNavClick(item.href)}
+                    data-active={isActive}
+                    data-cursor="interactive"
+                    className={`nav-underline font-mono text-[10.5px] uppercase tracking-[0.18em] transition-colors duration-300 cursor-pointer inline-flex items-center gap-2 ${
+                      isActive
+                        ? 'text-[var(--color-text-primary)]'
+                        : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+                    }`}
+                  >
+                    <span className="text-[9px] text-[var(--color-text-muted)] hidden lg:inline">
+                      {item.index}
+                    </span>
+                    <span>{t(item.key)}</span>
+                  </button>
+                );
+              })}
             </div>
+
+            <div className="h-3.5 w-px bg-white/12" aria-hidden="true" />
+            <LanguageSwitcher />
           </div>
 
-          {/* Desktop Nav with spacious links */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-11">
-            {NAV_ITEMS.map((item) => {
-              const sectionId = item.href.replace('#', '');
-              const isActive = activeSection === sectionId;
-              return (
-                <button
-                  key={item.key}
-                  onClick={() => handleNavClick(item.href)}
-                  className={`text-mono text-xs uppercase tracking-widest relative py-1 transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'text-white font-bold'
-                      : 'text-white/60 hover:text-white'
-                  }`}
-                >
-                  {t(item.key)}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 w-full h-[2px] rounded-full bg-gradient-to-r from-[var(--color-accent-violet)] to-[var(--color-accent-blue)]" />
-                  )}
-                </button>
-              );
-            })}
-
-            {/* Language Switcher with comfortable left separation */}
-            <div className="pl-4 border-l border-white/10">
-              <LanguageSwitcher />
-            </div>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-3">
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-4">
             <LanguageSwitcher />
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex flex-col gap-1.5 p-2"
+              className={`relative w-9 h-9 flex flex-col justify-center gap-[6px] cursor-pointer ${
+                isMobileMenuOpen ? 'items-center' : 'items-end'
+              }`}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
             >
               <span
-                className={`block w-6 h-[1.5px] bg-[var(--color-text-primary)] transition-transform duration-300 ${
-                  isMobileMenuOpen ? 'rotate-45 translate-y-[4.5px]' : ''
+                className={`block h-px bg-[var(--color-text-primary)] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'w-6 rotate-45 translate-y-[3.5px]' : 'w-6'
                 }`}
               />
               <span
-                className={`block w-6 h-[1.5px] bg-[var(--color-text-primary)] transition-all duration-300 ${
-                  isMobileMenuOpen ? 'opacity-0' : ''
-                }`}
-              />
-              <span
-                className={`block w-6 h-[1.5px] bg-[var(--color-text-primary)] transition-transform duration-300 ${
-                  isMobileMenuOpen ? '-rotate-45 -translate-y-[4.5px]' : ''
+                className={`block h-px bg-[var(--color-text-primary)] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'w-6 -rotate-45 -translate-y-[3.5px]' : 'w-4'
                 }`}
               />
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
       <MobileMenu
         isOpen={isMobileMenuOpen}

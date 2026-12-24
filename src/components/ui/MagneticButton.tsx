@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useCallback, useEffect } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 
 interface MagneticButtonProps {
@@ -32,35 +33,36 @@ export default function MagneticButton({
     const y = e.clientY - rect.top - rect.height / 2;
 
     gsap.to(btnRef.current, {
-      x: x * 0.3,
-      y: y * 0.3,
-      duration: 0.4,
+      x: x * 0.22,
+      y: y * 0.22,
+      duration: 0.35,
       ease: 'power2.out',
     });
 
     if (textRef.current) {
       gsap.to(textRef.current, {
-        x: x * 0.15,
-        y: y * 0.15,
-        duration: 0.4,
+        x: x * 0.1,
+        y: y * 0.1,
+        duration: 0.35,
         ease: 'power2.out',
       });
     }
   }, []);
 
   const handleMouseLeave = useCallback(() => {
+    if (!btnRef.current) return;
     gsap.to(btnRef.current, {
       x: 0,
       y: 0,
-      duration: 0.6,
-      ease: 'elastic.out(1, 0.4)',
+      duration: 0.55,
+      ease: 'elastic.out(1, 0.45)',
     });
     if (textRef.current) {
       gsap.to(textRef.current, {
         x: 0,
         y: 0,
-        duration: 0.6,
-        ease: 'elastic.out(1, 0.4)',
+        duration: 0.55,
+        ease: 'elastic.out(1, 0.45)',
       });
     }
   }, []);
@@ -69,9 +71,9 @@ export default function MagneticButton({
     const el = btnRef.current;
     if (!el) return;
 
-    // Only apply magnetic on non-touch devices
     const isFine = window.matchMedia('(pointer: fine)').matches;
-    if (!isFine) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isFine || reduced) return;
 
     el.addEventListener('mousemove', handleMouseMove);
     el.addEventListener('mouseleave', handleMouseLeave);
@@ -85,6 +87,21 @@ export default function MagneticButton({
   const baseClass = `magnetic-btn ${className}`;
 
   if (href) {
+    const isInternal = href.startsWith('/');
+    if (isInternal && !target) {
+      return (
+        <Link
+          ref={btnRef as React.RefObject<HTMLAnchorElement>}
+          href={href}
+          className={baseClass}
+          aria-label={ariaLabel}
+          data-cursor="interactive"
+        >
+          <span ref={textRef}>{children}</span>
+        </Link>
+      );
+    }
+
     return (
       <a
         ref={btnRef as React.RefObject<HTMLAnchorElement>}
@@ -103,6 +120,7 @@ export default function MagneticButton({
   return (
     <button
       ref={btnRef as React.RefObject<HTMLButtonElement>}
+      type="button"
       onClick={onClick}
       className={baseClass}
       aria-label={ariaLabel}
